@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PAHMC — President Abdul Hamid Medical College</title>
+<link rel="icon" href="https://pahmc.edu.bd/wp-content/uploads/2023/09/cropped-pahmch_logo2-1-270x270.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #1a4d2e;
+    --green-mid: #2d7a4f;
+    --green-light: #e1f5ee;
+    --green-border: #9fe1cb;
+    --accent: #f5a623;
+    --bg: #f4f6f4;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --text-muted: #6b7280;
+    --border: rgba(0,0,0,0.08);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; font-family: 'Inter', 'Noto Sans Bengali', sans-serif; background: #2d2d2d; }
+
+  .phone-shell {
+    max-width: 390px;
+    margin: 0 auto;
+    height: 100vh;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* STATUS BAR */
+  .status-bar {
+    background: var(--green-dark);
+    padding: 10px 20px 6px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.9);
+    flex-shrink: 0;
+  }
+  .status-bar .icons { display: flex; gap: 6px; align-items: center; }
+
+  /* APP HEADER */
+  .app-header {
+    background: var(--green-dark);
+    padding: 10px 16px 14px;
+    flex-shrink: 0;
+  }
+  .header-row { display: flex; align-items: center; gap: 10px; }
+  .logo-circle {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-circle i { color: #fff; font-size: 20px; }
+  .header-text h1 { color: #fff; font-size: 15px; font-weight: 600; letter-spacing: 0.3px; }
+  .header-text p { color: rgba(255,255,255,0.65); font-size: 11px; margin-top: 1px; }
+  .header-actions { margin-left: auto; display: flex; gap: 10px; }
+  .icon-btn { position: relative; cursor: pointer; }
+  .icon-btn i { color: rgba(255,255,255,0.9); font-size: 20px; }
+  .notif-badge {
+    position: absolute; top: -4px; right: -5px;
+    width: 15px; height: 15px;
+    background: var(--accent);
+    border-radius: 50%;
+    font-size: 9px; font-weight: 600;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* SEARCH */
+  .search-wrap { background: var(--green-dark); padding: 0 16px 14px; flex-shrink: 0; }
+  .search-inner { position: relative; }
+  .search-inner i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.55); font-size: 15px; }
+  .search-inner input {
+    width: 100%;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 10px 14px 10px 38px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+  }
+  .search-inner input::placeholder { color: rgba(255,255,255,0.5); }
+
+  /* SCROLLABLE CONTENT */
+  .scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 72px;
+  }
+  .scroll-area::-webkit-scrollbar { display: none; }
+
+  /* HERO BANNER */
+  .hero {
+    background: linear-gradient(160deg, #1a4d2e 0%, #2d7a4f 60%, #3a9e6a 100%);
+    padding: 22px 18px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -20px; top: -20px;
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero h2 { color: #fff; font-size: 20px; font-weight: 600; }
+  .hero p { color: rgba(255,255,255,0.75); font-size: 13px; margin-top: 5px; line-height: 1.6; max-width: 260px; }
+  .hero-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 14px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 22px;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .hero-btn:hover { background: rgba(255,255,255,0.28); }
+
+  /* QUICK ACTIONS */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+  }
+  .quick-item {
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
+    padding: 16px 6px 14px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .quick-item:active { background: var(--bg); }
+  .q-icon {
+    width: 46px; height: 46px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .q-icon i { font-size: 21px; }
+  .q-label { font-size: 10.5px; color: var(--text-muted); text-align: center; line-height: 1.3; }
+
+  .qi-green { background: #e1f5ee; } .qi-green i { color: #0f6e56; }
+  .qi-blue  { background: #e6f1fb; } .qi-blue  i { color: #185fa5; }
+  .qi-amber { background: #faeeda; } .qi-amber i { color: #854f0b; }
+  .qi-red   { background: #fcebeb; } .qi-red   i { color: #a32d2d; }
+  .qi-purple{ background: #eeedfe; } .qi-purple i { color: #534ab7; }
+  .qi-teal  { background: #e1f5ee; } .qi-teal  i { color: #0f6e56; }
+  .qi-pink  { background: #fbeaf0; } .qi-pink  i { color: #993556; }
+  .qi-gray  { background: #f1efe8; } .qi-gray  i { color: #5f5e5a; }
+
+  /* SECTIONS */
+  .section-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 16px 10px;
+  }
+  .section-head h3 { font-size: 15px; font-weight: 600; color: var(--text); }
+  .see-all { font-size: 12px; color: var(--green-dark); font-weight: 500; cursor: pointer; }
+
+  /* NEWS CARDS */
+  .news-card {
+    background: var(--card);
+    margin: 0 14px 10px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 12px;
+    display: flex; gap: 12px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s;
+  }
+  .news-card:active { transform: scale(0.98); }
+  .news-thumb {
+    width: 72px; height: 72px;
+    border-radius: 10px;
+    background: var(--green-light);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .news-thumb i { font-size: 26px; color: #0f6e56; }
+  .news-body h4 { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.45; }
+  .news-body p { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; }
+  .news-date { font-size: 11px; color: var(--green-dark); font-weight: 500; margin-top: 6px; display: flex; align-items: center; gap: 4px; }
+  .news-date i { font-size: 11px; }
+
+  /* STATS */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 10px; padding: 0 14px 14px;
+  }
+  .stat-box {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 14px 12px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-num { font-size: 21px; font-weight: 600; color: var(--green-dark); }
+  .stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+  /* DONATE BANNER */
+  .donate-banner {
+    background: var(--green-light);
+    border: 1px solid var(--green-border);
+    border-radius: var(--radius);
+    margin: 0 14px 16px;
+    padding: 14px 16px;
+    display: flex; align-items: center; gap: 12px;
+    cursor: pointer;
+  }
+  .donate-banner i.main { font-size: 28px; color: #0f6e56; }
+  .donate-banner h4 { font-size: 14px; font-weight: 600; color: #085041; }
+  .donate-banner p { font-size: 12px; color: #0f6e56; margin-top: 2px; }
+  .donate-banner i.arrow { margin-left: auto; color: #0f6e56; font-size: 16px; }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    display: flex;
+    padding: 8px 0 14px;
+    z-index: 100;
+  }
+  .nav-tab {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+    cursor: pointer;
+    padding: 4px 2px;
+    transition: opacity 0.15s;
+  }
+  .nav-tab i { font-size: 21px; color: #9ca3af; transition: color 0.15s; }
+  .nav-tab span { font-size: 10px; color: #9ca3af; transition: color 0.15s; }
+  .nav-tab.active i { color: var(--green-dark); }
+  .nav-tab.active span { color: var(--green-dark); font-weight: 600; }
+
+  /* INNER SCREENS */
+  .screen { display: none; flex-direction: column; height: 100%; }
+  .screen.active { display: flex; }
+
+  .inner-header {
+    background: var(--green-dark);
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 12px;
+    flex-shrink: 0;
+  }
+  .inner-header .back-btn { cursor: pointer; }
+  .inner-header .back-btn i { color: rgba(255,255,255,0.9); font-size: 20px; }
+  .inner-header h2 { color: #fff; font-size: 16px; font-weight: 600; }
+
+  /* MENU LIST */
+  .menu-list { background: var(--card); }
+  .menu-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item:active { background: var(--bg); }
+  .m-icon {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .m-icon i { font-size: 19px; }
+  .menu-item h4 { font-size: 14px; font-weight: 500; color: var(--text); }
+  .menu-item p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .menu-item .chev { margin-left: auto; color: #d1d5db; font-size: 15px; }
+
+  /* INFO CARD */
+  .info-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    margin: 0 14px 12px;
+    box-shadow: var(--shadow);
+  }
+  .info-card .card-title {
+    font-size: 14px; font-weight: 600; color: var(--text);
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 12px;
+  }
+  .info-card .card-title i { color: var(--green-dark); font-size: 18px; }
+  .info-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .info-row i { color: var(--green-dark); font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+  .info-row span { color: var(--text-muted); }
+  .info-row a { color: var(--green-dark); text-decoration: none; font-weight: 500; }
+
+  /* CONTACT CARDS */
+  .contact-section { padding: 14px; }
+  .contact-card { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 12px; overflow: hidden; box-shadow: var(--shadow); }
+  .contact-head { background: var(--green-dark); padding: 11px 16px; }
+  .contact-head h4 { color: #fff; font-size: 13px; font-weight: 600; }
+  .contact-row { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-bottom: 1px solid var(--border); }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-row i { color: var(--green-dark); font-size: 17px; flex-shrink: 0; }
+  .contact-row .lbl { font-size: 11px; color: var(--text-muted); }
+  .contact-row .val { font-size: 13px; font-weight: 500; color: var(--text); margin-top: 1px; }
+
+  /* ABOUT INTRO */
+  .about-intro { background: var(--card); margin: 14px 14px 0; border-radius: var(--radius); border: 1px solid var(--border); padding: 16px; box-shadow: var(--shadow); }
+  .about-intro h3 { font-size: 15px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .about-intro h3 i { color: var(--green-dark); }
+  .about-intro p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+  .section-gap { height: 10px; background: var(--bg); }
+  .spacer { height: 14px; }
+</style>
+</head>
+<body>
+<div class="phone-shell">
+
+  <!-- ═══════════════ HOME SCREEN ═══════════════ -->
+  <div id="home" class="screen active">
+    <div class="status-bar">
+      <span id="clock">9:41 AM</span>
+      <div class="icons">
+        <i class="fa fa-wifi" style="font-size:12px"></i>
+        <i class="fa fa-battery-three-quarters" style="font-size:12px"></i>
+      </div>
+    </div>
+    <div class="app-header">
+      <div class="header-row">
+        <div class="logo-circle"><i class="fa fa-hospital-o"></i></div>
+        <div class="header-text">
+          <h1>PAHMC</h1>
+          <p>President Abdul Hamid Medical College</p>
+        </div>
+        <div class="header-actions">
+          <div class="icon-btn">
+            <i class="fa fa-bell-o"></i>
+            <div class="notif-badge">3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <div class="search-inner">
+        <i class="fa fa-search"></i>
+        <input type="text" placeholder="Search doctors, services, notices…">
+      </div>
+    </div>
+
+    <div class="scroll-area">
+      <!-- Hero -->
+      <div class="hero">
+        <h2>Welcome to PAHMC</h2>
+        <p>Leading private medical college in Kishoreganj, Bangladesh — MBBS program & full hospital services</p>
+        <div class="hero-btn" onclick="show('admission-screen')">
+          <i class="fa fa-graduation-cap"></i> Apply for Admission
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-grid">
+        <div class="quick-item" onclick="show('hospital-screen')">
+          <div class="q-icon qi-red"><i class="fa fa-user-md"></i></div>
+          <span class="q-label">Doctors</span>
+        </div>
+        <div class="quick-item" onclick="show('admission-screen')">
+          <div class="q-icon qi-blue"><i class="fa fa-graduation-cap"></i></div>
+          <span class="q-label">Admission</span>
+        </div>
+        <div class="quick-item" onclick="show('notice-screen')">
+          <div class="q-icon qi-amber"><i class="fa fa-bullhorn"></i></div>
+          <span class="q-label">Notice</span>
+        </div>
+        <div class="quick-item" onclick="show('contact-screen')">
+          <div class="q-icon qi-green"><i class="fa fa-phone"></i></div>
+          <span class="q-label">Contact</span>
+        </div>
+        <div class="quick-item" onclick="show('about-screen')">
+          <div class="q-icon qi-purple"><i class="fa fa-info-circle"></i></div>
+          <span class="q-label">About</span>
+        </div>
+        <div class="quick-item" onclick="show('more-screen')">
+          <div class="q-icon qi-teal"><i class="fa fa-book"></i></div>
+          <span class="q-label">Library</span>
+        </div>
+        <div class="quick-item" onclick="show('more-screen')">
+          <div class="q-icon qi-pink"><i class="fa fa-flask"></i></div>
+          <span class="q-label">Research</span>
+        </div>
+        <div class="quick-item" onclick="show('more-screen')">
+          <div class="q-icon qi-gray"><i class="fa fa-image"></i></div>
+          <span class="q-label">Gallery</span>
+        </div>
+      </div>
+
+      <!-- Latest News -->
+      <div class="section-head">
+        <h3>Latest News</h3>
+        <span class="see-all">See all →</span>
+      </div>
+
+      <div class="news-card">
+        <div class="news-thumb"><i class="fa fa-bug"></i></div>
+        <div class="news-body">
+          <h4>Dengue Prevention Awareness Rally & Cleanliness Campaign 2026</h4>
+          <p>Campus-wide awareness campaign promoting dengue prevention</p>
+          <div class="news-date"><i class="fa fa-calendar"></i> 13 May, 2026</div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-thumb"><i class="fa fa-heart"></i></div>
+        <div class="news-body">
+          <h4>International Nurses Day Observed at PAHMC</h4>
+          <p>Celebrating nursing professionals at the college</p>
+          <div class="news-date"><i class="fa fa-calendar"></i> 13 May, 2026</div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-thumb"><i class="fa fa-tint"></i></div>
+        <div class="news-body">
+          <h4>World Hand Hygiene Day 2026</h4>
+          <p>Promoting hygiene practices across the campus</p>
+          <div class="news-date"><i class="fa fa-calendar"></i> 7 May, 2026</div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="section-head"><h3>At a glance</h3></div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-num">94,532</div><div class="stat-lbl">Foreign Followers</div></div>
+        <div class="stat-box"><div class="stat-num">282,673</div><div class="stat-lbl">Students Enrolled</div></div>
+        <div class="stat-box"><div class="stat-num">11,223</div><div class="stat-lbl">Classes Complete</div></div>
+        <div class="stat-box"><div class="stat-num">370</div><div class="stat-lbl">Certified Teachers</div></div>
+      </div>
+
+      <!-- Donate -->
+      <div class="donate-banner">
+        <i class="fa fa-heart main"></i>
+        <div>
+          <h4>Support AHK Foundation</h4>
+          <p>Donate to help charitable health services</p>
+        </div>
+        <i class="fa fa-chevron-right arrow"></i>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <div class="nav-tab active" onclick="switchTab('home')"><i class="fa fa-home"></i><span>Home</span></div>
+      <div class="nav-tab" onclick="switchTab('about-screen')"><i class="fa fa-university"></i><span>About</span></div>
+      <div class="nav-tab" onclick="switchTab('hospital-screen')"><i class="fa fa-stethoscope"></i><span>Hospital</span></div>
+      <div class="nav-tab" onclick="switchTab('contact-screen')"><i class="fa fa-phone"></i><span>Contact</span></div>
+      <div class="nav-tab" onclick="switchTab('more-screen')"><i class="fa fa-bars"></i><span>More</span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ABOUT SCREEN ═══════════════ -->
+  <div id="about-screen" class="screen">
+    <div class="status-bar"><span id="clock2"></span><div class="icons"><i class="fa fa-wifi" style="font-size:12px"></i><i class="fa fa-battery-three-quarters" style="font-size:12px"></i></div></div>
+    <div class="inner-header">
+      <div class="back-btn" onclick="switchTab('home')"><i class="fa fa-arrow-left"></i></div>
+      <h2>About PAHMC</h2>
+    </div>
+    <div class="scroll-area">
+      <div class="about-intro">
+        <h3><i class="fa fa-hospital-o"></i> President Abdul Hamid Medical College</h3>
+        <p>A private medical college in Kishoreganj, Bangladesh, named after former President Md. Abdul Hamid. The college aims to become the leading medical institution in Bangladesh, offering affordable quality healthcare and education.</p>
+      </div>
+      <div class="spacer"></div>
+      <div class="menu-list">
+        <div class="menu-item"><div class="m-icon qi-blue"><i class="fa fa-bullseye" style="color:#185fa5"></i></div><div><h4>Mission, Vision & Values</h4><p>Our guiding principles</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-purple"><i class="fa fa-user-circle-o" style="color:#534ab7"></i></div><div><h4>About the Principal</h4><p>Message from college principal</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-amber"><i class="fa fa-users" style="color:#854f0b"></i></div><div><h4>Academic Council</h4><p>Governance & leadership</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-green"><i class="fa fa-id-badge" style="color:#3b6d11"></i></div><div><h4>College Administration</h4><p>Admin team & roles</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-teal"><i class="fa fa-sitemap" style="color:#0f6e56"></i></div><div><h4>Governing Body</h4><p>Board members & trustees</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-pink"><i class="fa fa-flag" style="color:#993556"></i></div><div><h4>President Md. Abdul Hamid</h4><p>Life history & legacy</p></div><i class="fa fa-chevron-right chev"></i></div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-tab" onclick="switchTab('home')"><i class="fa fa-home"></i><span>Home</span></div>
+      <div class="nav-tab active" onclick="switchTab('about-screen')"><i class="fa fa-university"></i><span>About</span></div>
+      <div class="nav-tab" onclick="switchTab('hospital-screen')"><i class="fa fa-stethoscope"></i><span>Hospital</span></div>
+      <div class="nav-tab" onclick="switchTab('contact-screen')"><i class="fa fa-phone"></i><span>Contact</span></div>
+      <div class="nav-tab" onclick="switchTab('more-screen')"><i class="fa fa-bars"></i><span>More</span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ HOSPITAL SCREEN ═══════════════ -->
+  <div id="hospital-screen" class="screen">
+    <div class="status-bar"><span></span><div class="icons"><i class="fa fa-wifi" style="font-size:12px"></i><i class="fa fa-battery-three-quarters" style="font-size:12px"></i></div></div>
+    <div class="inner-header">
+      <div class="back-btn" onclick="switchTab('home')"><i class="fa fa-arrow-left"></i></div>
+      <h2>Our Hospital</h2>
+    </div>
+    <div class="scroll-area">
+      <div class="spacer"></div>
+      <div class="menu-list">
+        <div class="menu-item"><div class="m-icon qi-red"><i class="fa fa-user-md" style="color:#a32d2d"></i></div><div><h4>Doctors List</h4><p>Find specialists & consultants</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-blue"><i class="fa fa-hospital-o" style="color:#185fa5"></i></div><div><h4>Hospital Overview</h4><p>Facilities & infrastructure</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-green"><i class="fa fa-medkit" style="color:#3b6d11"></i></div><div><h4>Hospital Services</h4><p>Available medical services</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-amber"><i class="fa fa-sign-in" style="color:#854f0b"></i></div><div><h4>Outpatient Services</h4><p>OPD & consultations</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-purple"><i class="fa fa-handshake-o" style="color:#534ab7"></i></div><div><h4>Abdul Halim Khan Foundation</h4><p>Charitable health programs</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-teal"><i class="fa fa-group" style="color:#0f6e56"></i></div><div><h4>Community Services</h4><p>Free & low-cost care</p></div><i class="fa fa-chevron-right chev"></i></div>
+      </div>
+      <div class="section-head"><h3>Emergency Contact</h3></div>
+      <div class="info-card">
+        <div class="info-row"><i class="fa fa-phone"></i><span>+880 1701 295 010 (Main)</span></div>
+        <div class="info-row"><i class="fa fa-phone"></i><span>+880 1701 295 023 (Admission)</span></div>
+        <div class="info-row"><i class="fa fa-map-marker"></i><span>Jafrabad, Karimgonj, Kishoreganj</span></div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-tab" onclick="switchTab('home')"><i class="fa fa-home"></i><span>Home</span></div>
+      <div class="nav-tab" onclick="switchTab('about-screen')"><i class="fa fa-university"></i><span>About</span></div>
+      <div class="nav-tab active" onclick="switchTab('hospital-screen')"><i class="fa fa-stethoscope"></i><span>Hospital</span></div>
+      <div class="nav-tab" onclick="switchTab('contact-screen')"><i class="fa fa-phone"></i><span>Contact</span></div>
+      <div class="nav-tab" onclick="switchTab('more-screen')"><i class="fa fa-bars"></i><span>More</span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ CONTACT SCREEN ═══════════════ -->
+  <div id="contact-screen" class="screen">
+    <div class="status-bar"><span></span><div class="icons"><i class="fa fa-wifi" style="font-size:12px"></i><i class="fa fa-battery-three-quarters" style="font-size:12px"></i></div></div>
+    <div class="inner-header">
+      <div class="back-btn" onclick="switchTab('home')"><i class="fa fa-arrow-left"></i></div>
+      <h2>Contact Us</h2>
+    </div>
+    <div class="scroll-area">
+      <div class="contact-section">
+        <div class="contact-card">
+          <div class="contact-head"><h4><i class="fa fa-building-o" style="margin-right:6px"></i>Main Campus</h4></div>
+          <div class="contact-row"><i class="fa fa-map-marker"></i><div><div class="lbl">Address</div><div class="val">Jafrabad, Karimgonj, Kishoreganj</div></div></div>
+          <div class="contact-row"><i class="fa fa-phone"></i><div><div class="lbl">Admission & Foreign Students</div><div class="val">+880 1701 295 023</div></div></div>
+          <div class="contact-row"><i class="fa fa-phone"></i><div><div class="lbl">Students Section</div><div class="val">+880 1701 295 027</div></div></div>
+          <div class="contact-row"><i class="fa fa-phone"></i><div><div class="lbl">Administration</div><div class="val">+880 1701 295 025</div></div></div>
+          <div class="contact-row"><i class="fa fa-phone"></i><div><div class="lbl">Principal's PS</div><div class="val">+880 1701 295 011</div></div></div>
+          <div class="contact-row"><i class="fa fa-phone"></i><div><div class="lbl">HR Director</div><div class="val">+880 1711 665 998</div></div></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-head"><h4><i class="fa fa-globe" style="margin-right:6px"></i>Foreign Students — S.R International</h4></div>
+          <div class="contact-row"><i class="fa fa-user"></i><div><div class="lbl">Contact Person</div><div class="val">Shamimur Rahman Meaji (HRM)</div></div></div>
+          <div class="contact-row"><i class="fa fa-map-marker"></i><div><div class="lbl">Office</div><div class="val">148 Shantinagar, 4th Floor, Paltan, Dhaka</div></div></div>
+          <div class="contact-row"><i class="fa fa-whatsapp"></i><div><div class="lbl">WhatsApp / IMO / Viber</div><div class="val">+880 1840 001 929</div></div></div>
+          <div class="contact-row"><i class="fa fa-phone"></i><div><div class="lbl">India Line</div><div class="val">+91 9831323616</div></div></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-head"><h4><i class="fa fa-link" style="margin-right:6px"></i>Online</h4></div>
+          <div class="contact-row"><i class="fa fa-globe"></i><div><div class="lbl">Website</div><div class="val" style="color:var(--green-dark)"><a href="https://pahmc.edu.bd" target="_blank">pahmc.edu.bd</a></div></div></div>
+          <div class="contact-row"><i class="fa fa-credit-card"></i><div><div class="lbl">Online Payment Portal</div><div class="val" style="color:var(--green-dark)"><a href="http://maincampus.pahmc.astutebd.com/Login-new.aspx" target="_blank">maincampus.pahmc.astutebd.com</a></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-tab" onclick="switchTab('home')"><i class="fa fa-home"></i><span>Home</span></div>
+      <div class="nav-tab" onclick="switchTab('about-screen')"><i class="fa fa-university"></i><span>About</span></div>
+      <div class="nav-tab" onclick="switchTab('hospital-screen')"><i class="fa fa-stethoscope"></i><span>Hospital</span></div>
+      <div class="nav-tab active" onclick="switchTab('contact-screen')"><i class="fa fa-phone"></i><span>Contact</span></div>
+      <div class="nav-tab" onclick="switchTab('more-screen')"><i class="fa fa-bars"></i><span>More</span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MORE SCREEN ═══════════════ -->
+  <div id="more-screen" class="screen">
+    <div class="status-bar"><span></span><div class="icons"><i class="fa fa-wifi" style="font-size:12px"></i><i class="fa fa-battery-three-quarters" style="font-size:12px"></i></div></div>
+    <div class="inner-header"><h2>More</h2></div>
+    <div class="scroll-area">
+      <div class="spacer"></div>
+      <div class="menu-list">
+        <div class="menu-item"><div class="m-icon qi-blue"><i class="fa fa-graduation-cap" style="color:#185fa5"></i></div><div><h4>MBBS Program</h4><p>5-year degree program details</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-green"><i class="fa fa-list-alt" style="color:#3b6d11"></i></div><div><h4>MBBS Curriculum</h4><p>Course structure & subjects</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item" onclick="switchTab('admission-screen')"><div class="m-icon qi-amber"><i class="fa fa-file-text-o" style="color:#854f0b"></i></div><div><h4>Admission</h4><p>Apply & requirements</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-purple"><i class="fa fa-users" style="color:#534ab7"></i></div><div><h4>Faculty</h4><p>Meet our academic staff</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-teal"><i class="fa fa-book" style="color:#0f6e56"></i></div><div><h4>Library</h4><p>Academic resources</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-pink"><i class="fa fa-flask" style="color:#993556"></i></div><div><h4>Research & Publications</h4><p>Journals & papers (PAHMJ)</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-red"><i class="fa fa-image" style="color:#a32d2d"></i></div><div><h4>Photo Gallery</h4><p>Campus & event photos</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item" onclick="switchTab('notice-screen')"><div class="m-icon qi-amber"><i class="fa fa-bullhorn" style="color:#854f0b"></i></div><div><h4>Notice Board</h4><p>Official announcements</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-blue"><i class="fa fa-credit-card" style="color:#185fa5"></i></div><div><h4>Online Payment</h4><p>Pay fees & dues online</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-green"><i class="fa fa-heart" style="color:#3b6d11"></i></div><div><h4>Donate — AHK Foundation</h4><p>Support charitable health programs</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-gray"><i class="fa fa-home" style="color:#5f5e5a"></i></div><div><h4>Campus Life & Housing</h4><p>Hostel & student life</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-teal"><i class="fa fa-cutlery" style="color:#0f6e56"></i></div><div><h4>Cafeteria</h4><p>Food & dining on campus</p></div><i class="fa fa-chevron-right chev"></i></div>
+      </div>
+      <div class="spacer"></div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-tab" onclick="switchTab('home')"><i class="fa fa-home"></i><span>Home</span></div>
+      <div class="nav-tab" onclick="switchTab('about-screen')"><i class="fa fa-university"></i><span>About</span></div>
+      <div class="nav-tab" onclick="switchTab('hospital-screen')"><i class="fa fa-stethoscope"></i><span>Hospital</span></div>
+      <div class="nav-tab" onclick="switchTab('contact-screen')"><i class="fa fa-phone"></i><span>Contact</span></div>
+      <div class="nav-tab active" onclick="switchTab('more-screen')"><i class="fa fa-bars"></i><span>More</span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ NOTICE SCREEN ═══════════════ -->
+  <div id="notice-screen" class="screen">
+    <div class="status-bar"><span></span><div class="icons"><i class="fa fa-wifi" style="font-size:12px"></i><i class="fa fa-battery-three-quarters" style="font-size:12px"></i></div></div>
+    <div class="inner-header">
+      <div class="back-btn" onclick="switchTab('home')"><i class="fa fa-arrow-left"></i></div>
+      <h2>Notice Board</h2>
+    </div>
+    <div class="scroll-area">
+      <div class="section-head"><h3>Latest Notices</h3></div>
+      <div class="news-card"><div class="news-thumb"><i class="fa fa-bug"></i></div><div class="news-body"><h4>Dengue Prevention Awareness Rally & Cleanliness Campaign 2026</h4><p>All students & staff are requested to participate</p><div class="news-date"><i class="fa fa-calendar"></i> 13 May, 2026</div></div></div>
+      <div class="news-card"><div class="news-thumb"><i class="fa fa-heart"></i></div><div class="news-body"><h4>International Nurses Day Observed at PAHMC</h4><p>Special ceremony held on campus</p><div class="news-date"><i class="fa fa-calendar"></i> 13 May, 2026</div></div></div>
+      <div class="news-card"><div class="news-thumb"><i class="fa fa-tint"></i></div><div class="news-body"><h4>World Hand Hygiene Day 2026</h4><p>Seminar & awareness event for all departments</p><div class="news-date"><i class="fa fa-calendar"></i> 7 May, 2026</div></div></div>
+      <div class="news-card"><div class="news-thumb"><i class="fa fa-trash"></i></div><div class="news-body"><h4>Medical Waste Management Awareness Program</h4><p>প্রেসিডেন্ট আবদুল হামিদ মেডিকেল কলেজ হাসপাতালের মেডিকেল বর্জ্য ব্যবস্থাপনা</p><div class="news-date"><i class="fa fa-calendar"></i> 18 Apr, 2026</div></div></div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-tab" onclick="switchTab('home')"><i class="fa fa-home"></i><span>Home</span></div>
+      <div class="nav-tab" onclick="switchTab('about-screen')"><i class="fa fa-university"></i><span>About</span></div>
+      <div class="nav-tab" onclick="switchTab('hospital-screen')"><i class="fa fa-stethoscope"></i><span>Hospital</span></div>
+      <div class="nav-tab" onclick="switchTab('contact-screen')"><i class="fa fa-phone"></i><span>Contact</span></div>
+      <div class="nav-tab" onclick="switchTab('more-screen')"><i class="fa fa-bars"></i><span>More</span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ADMISSION SCREEN ═══════════════ -->
+  <div id="admission-screen" class="screen">
+    <div class="status-bar"><span></span><div class="icons"><i class="fa fa-wifi" style="font-size:12px"></i><i class="fa fa-battery-three-quarters" style="font-size:12px"></i></div></div>
+    <div class="inner-header">
+      <div class="back-btn" onclick="switchTab('home')"><i class="fa fa-arrow-left"></i></div>
+      <h2>Admission</h2>
+    </div>
+    <div class="scroll-area">
+      <div class="spacer"></div>
+      <div class="menu-list">
+        <div class="menu-item"><div class="m-icon qi-blue"><i class="fa fa-graduation-cap" style="color:#185fa5"></i></div><div><h4>MBBS Program</h4><p>5-year Bachelor of Medicine & Surgery</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-green"><i class="fa fa-file-text-o" style="color:#3b6d11"></i></div><div><h4>Program Details</h4><p>Eligibility & requirements</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-amber"><i class="fa fa-list-alt" style="color:#854f0b"></i></div><div><h4>MBBS Curriculum</h4><p>5-year course + 1-year internship</p></div><i class="fa fa-chevron-right chev"></i></div>
+        <div class="menu-item"><div class="m-icon qi-purple"><i class="fa fa-globe" style="color:#534ab7"></i></div><div><h4>Foreign Student Info</h4><p>International admissions</p></div><i class="fa fa-chevron-right chev"></i></div>
+      </div>
+      <div class="section-head"><h3>Admission Contact</h3></div>
+      <div class="info-card">
+        <div class="info-row"><i class="fa fa-phone"></i><span>+880 1701 295 023</span></div>
+        <div class="info-row"><i class="fa fa-phone"></i><span>+880 1840 001 929 (Foreign Students)</span></div>
+        <div class="info-row"><i class="fa fa-map-marker"></i><span>Jafrabad, Karimgonj, Kishoreganj 2300</span></div>
+      </div>
+      <div class="spacer"></div>
+      <div style="padding: 0 14px 14px;">
+        <a href="https://pahmc.edu.bd/admission/" target="_blank" style="display:block; background:var(--green-dark); color:#fff; text-align:center; padding:14px; border-radius:var(--radius); font-size:15px; font-weight:600; text-decoration:none;">
+          Apply Online at pahmc.edu.bd
+        </a>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-tab" onclick="switchTab('home')"><i class="fa fa-home"></i><span>Home</span></div>
+      <div class="nav-tab" onclick="switchTab('about-screen')"><i class="fa fa-university"></i><span>About</span></div>
+      <div class="nav-tab" onclick="switchTab('hospital-screen')"><i class="fa fa-stethoscope"></i><span>Hospital</span></div>
+      <div class="nav-tab" onclick="switchTab('contact-screen')"><i class="fa fa-phone"></i><span>Contact</span></div>
+      <div class="nav-tab" onclick="switchTab('more-screen')"><i class="fa fa-bars"></i><span>More</span></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  const h = now.getHours(), m = now.getMinutes();
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  const hh = h % 12 || 12;
+  const mm = m < 10 ? '0' + m : m;
+  const time = hh + ':' + mm + ' ' + ampm;
+  document.querySelectorAll('#clock, #clock2').forEach(el => { if(el) el.textContent = time; });
+}
+updateClock();
+setInterval(updateClock, 10000);
+
+function switchTab(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function show(id) { switchTab(id); }
+</script>
+</body>
+</html>
